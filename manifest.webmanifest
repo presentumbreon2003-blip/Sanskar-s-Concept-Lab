@@ -1,0 +1,24 @@
+{
+  "name": "Sanskar’s Concept Lab — Explore. Experiment. Understand.",
+  "short_name": "Concept Lab",
+  "description": "Interactive science, mathematics and engineering learning platform. Made by Sanskar Anand Sonawane.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070e1f",
+  "theme_color": "#070e1f",
+  "categories": ["education", "science"],
+  "lang": "en",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Motion Laboratory", "url": "./#/lab/physics/phy-motion", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Formula Library", "url": "./#/formulas", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}

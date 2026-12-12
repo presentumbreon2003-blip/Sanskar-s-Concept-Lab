@@ -1,0 +1,28 @@
+// Daily scientific discoveries — one is shown per calendar day (rotates by day of year).
+// Each is a well-established fact stated at a school-appropriate level.
+export const DISCOVERIES = [
+  { subject: 'physics', title: 'Light takes about 8 minutes to reach us', text: 'Sunlight travels roughly 150 million km to Earth at about 3 × 10⁸ m/s, so the Sun you see is the Sun of about 8 minutes 20 seconds ago.' },
+  { subject: 'physics', title: 'Sound needs a medium', text: 'Sound is a mechanical wave: it needs particles to vibrate. That is why space is silent — there is (almost) no medium to carry it.' },
+  { subject: 'physics', title: 'A feather and a hammer fall together', text: 'In 1971, Apollo 15 astronaut David Scott dropped a hammer and a feather on the Moon. With no air resistance, they hit the ground at the same time.' },
+  { subject: 'physics', title: 'Why a straw looks bent in water', text: 'Light bends (refracts) when it passes from water into air, because it travels at different speeds in the two media.' },
+  { subject: 'physics', title: 'Speed of sound depends on the medium', text: 'Sound travels about 343 m/s in air at 20 °C, around 1480 m/s in water, and roughly 5000–6000 m/s in steel.' },
+  { subject: 'chemistry', title: '118 known elements', text: 'Every substance around you is built from a set of 118 confirmed elements; only about 90 occur naturally in noticeable amounts.' },
+  { subject: 'chemistry', title: 'Atoms are mostly empty space', text: 'If an atom’s nucleus were the size of a marble, the atom would be roughly the size of a football stadium.' },
+  { subject: 'chemistry', title: 'Water expands when it freezes', text: 'Ice is less dense than liquid water, which is why ice floats and lakes freeze from the top down — protecting life below.' },
+  { subject: 'biology', title: 'Mitochondria have their own DNA', text: 'Mitochondria carry a small circle of their own DNA — evidence that they descend from bacteria that once lived inside early cells.' },
+  { subject: 'biology', title: 'The cell was named after small rooms', text: 'Robert Hooke coined the word "cell" in 1665 after viewing cork under a microscope; the compartments reminded him of small rooms.' },
+  { subject: 'biology', title: 'Plants make the oxygen we breathe', text: 'Photosynthesis splits water molecules; the oxygen released comes from that water, not from carbon dioxide.' },
+  { subject: 'biology', title: 'Your blood vessels are very long', text: 'An adult human’s blood vessels, laid end to end, would stretch for tens of thousands of kilometres.' },
+  { subject: 'mathematics', title: 'π never ends', text: 'π is irrational: its decimal expansion never ends and never repeats. 22/7 is only an approximation.' },
+  { subject: 'mathematics', title: 'Angles of a triangle', text: 'On a flat surface, the angles of any triangle add to 180°. On a sphere, they add to more than 180°.' },
+  { subject: 'mathematics', title: 'Zero as a number', text: 'Indian mathematician Brahmagupta (7th century CE) gave some of the earliest rules for calculating with zero as a number.' },
+  { subject: 'mathematics', title: 'Diagonals of a rhombus', text: 'The diagonals of a rhombus always bisect each other at right angles — a property you can test by dragging vertices.' },
+  { subject: 'space', title: 'A day on Venus is longer than its year', text: 'Venus takes about 243 Earth days to rotate once, but only about 225 Earth days to orbit the Sun.' },
+  { subject: 'space', title: 'You would weigh less on the Moon', text: 'The Moon’s surface gravity is about 1/6 of Earth’s, so your weight would be about one-sixth — but your mass stays the same.' },
+  { subject: 'space', title: 'Chandrayaan-3 landed near the lunar south pole', text: 'In August 2023, ISRO’s Chandrayaan-3 made India the first country to soft-land near the Moon’s south polar region.' },
+  { subject: 'space', title: 'Seasons are caused by tilt', text: 'Earth’s seasons come from its axial tilt of about 23.4°, not from changes in its distance from the Sun.' },
+  { subject: 'engineering', title: 'Archimedes and the lever', text: 'Archimedes explained the lever: a small force applied far from the fulcrum can balance a large load close to it.' },
+  { subject: 'engineering', title: 'Triangles make strong structures', text: 'Bridge trusses use triangles because a triangle cannot change shape without changing the length of a side.' },
+  { subject: 'physics', title: 'Resistance and temperature', text: 'The resistance of most metal wires increases as they heat up — which is why a bulb filament does not follow Ohm’s law perfectly.' },
+  { subject: 'physics', title: 'Energy is never lost, only transformed', text: 'In a swinging pendulum, energy continually converts between potential and kinetic; friction converts some into heat.' },
+];

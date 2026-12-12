@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sanskar’s Concept Lab — Explore. Experiment. Understand.</title>
+  <meta name="description" content="Sanskar’s Concept Lab is an offline-first interactive science, mathematics and engineering learning platform. Made by Sanskar Anand Sonawane.">
+  <meta name="author" content="Sanskar Anand Sonawane">
+  <meta name="theme-color" content="#070e1f">
+  <meta name="color-scheme" content="dark light">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sanskar’s Concept Lab">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="simulations.css">
+  <link rel="stylesheet" href="responsive.css">
+  <script>
+    // Apply saved theme before first paint to avoid a flash.
+    try {
+      var s = JSON.parse(localStorage.getItem('conceptlab.settings') || '{}');
+      var t = s.theme === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : (s.theme || 'dark');
+      document.documentElement.dataset.theme = t;
+      if (s.accent && s.accent !== 'cyan') document.documentElement.dataset.accent = s.accent;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation"></aside>
+    <div class="drawer-scrim" id="scrim"></div>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content" id="main" tabindex="-1">
+        <div class="stack" aria-busy="true" aria-label="Loading Sanskar’s Concept Lab">
+          <div class="skeleton" style="height:180px;border-radius:22px"></div>
+          <div class="grid grid-3"><div class="skeleton" style="height:120px"></div><div class="skeleton" style="height:120px"></div><div class="skeleton" style="height:120px"></div></div>
+        </div>
+        <noscript><div class="callout warn" style="margin-top:16px"><b>JavaScript is required.</b> Concept Lab’s simulations run in your browser, so please enable JavaScript.</div></noscript>
+      </main>
+      <footer class="app-footer" id="footer"></footer>
+    </div>
+    <nav class="bottombar" id="bottombar" aria-label="Quick navigation"></nav>
+  </div>
+  <script>
+    // Friendly fallback. If the app's CSS/JS never load (page opened from file://, only index.html uploaded,
+    // a folder missing on the host, or an old browser) we show a clear, self-styled explanation instead of a blank page.
+    (function () {
+      function box(title, html) {
+        var m = document.getElementById('main') || document.body; if (!m) return;
+        var skip = document.querySelector('.skip-link'); if (skip) skip.style.display = 'none';
+        document.documentElement.style.background = '#0b1230';
+        document.body.style.cssText = 'margin:0;background:#0b1230;color:#e8eeff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+        m.innerHTML = '<div style="box-sizing:border-box;max-width:640px;margin:6vh auto;padding:22px;border:1px solid #3b4a86;border-radius:16px;background:#121b45;color:#e8eeff;line-height:1.6;font-size:16px">' +
+          '<h1 style="font-size:1.4rem;margin:0 0 10px;color:#7fe3ff">' + title + '</h1>' + html +
+          '<p style="opacity:.8;margin:14px 0 0">Made by Sanskar Anand Sonawane</p></div>';
+      }
+      var code = 'font-family:monospace;background:#0b1230;padding:1px 5px;border-radius:4px';
+      if (location.protocol === 'file:') {
+        box('Sanskar’s Concept Lab needs to be opened from a web address',
+          '<p>Browsers block Concept Lab’s code when the file is opened by double-clicking it. Nothing is wrong with the files. Use one of these:</p>' +
+          '<p><b>Easiest: put it online (free).</b> Upload the whole project to GitHub and turn on GitHub Pages. See <span style="' + code + '">docs/GITHUB_DEPLOYMENT.md</span>.</p>' +
+          '<p><b>On a computer:</b> open a terminal in this folder, run <span style="' + code + '">python3 -m http.server 8000</span> (Windows: <span style="' + code + '">py -m http.server 8000</span>), then visit <span style="' + code + '">http://localhost:8000</span>.</p>');
+        return;
+      }
+      setTimeout(function () {
+        if (window.__conceptlabBooted) return;
+        box('Sanskar’s Concept Lab could not load all its files',
+          '<p>This page opened, but the app’s code or styles did not. The most common reasons:</p>' +
+          '<p>1. <b>Only <span style="' + code + '">index.html</span> was uploaded.</b> Sanskar’s Concept Lab is a folder: <span style="' + code + '">css</span>, <span style="' + code + '">js</span>, <span style="' + code + '">data</span> and <span style="' + code + '">assets</span> must be uploaded next to it, with the same folder structure.</p>' +
+          '<p>2. <b>It was opened inside a file previewer</b> (a file manager, chat app or code viewer). Open the hosted web address in Chrome instead, for example your GitHub Pages link.</p>' +
+          '<p>3. <b>The browser is very old.</b> Use a recent Chrome, Edge, Safari or Firefox.</p>' +
+          '<p>Try reloading once. If you are offline the very first time, connect once so the app can save itself for offline use.</p>');
+      }, 4000);
+    })();
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
