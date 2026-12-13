@@ -6,12 +6,13 @@ export const SUBJECTS = [
   { id: 'physics', name: 'Physics Lab', short: 'Physics', icon: 'atom', color: '#22d3ee', route: '#/lab/physics', blurb: 'Motion, forces, energy, waves, optics and electricity — with live simulations and graphs.' },
   { id: 'chemistry', name: 'Chemistry Lab', short: 'Chemistry', icon: 'flask', color: '#a78bfa', route: '#/lab/chemistry', blurb: 'Periodic table, atom builder, bonding and an algorithmic equation balancer.', phase: 6 },
   { id: 'biology', name: 'Biology Lab', short: 'Biology', icon: 'cell', color: '#34d399', route: '#/lab/biology', blurb: 'Clickable cells, organelles, organ systems, photosynthesis and ecosystems.', phase: 7 },
-  { id: 'mathematics', name: 'Mathematics Lab', short: 'Maths', icon: 'sigma', color: '#fbbf24', route: '#/lab/mathematics', blurb: 'Graph plotter, draggable geometry, quadrilaterals, statistics and probability.', phase: 5 },
+  { id: 'mathematics', name: 'Mathematics Lab', short: 'Maths', icon: 'sigma', color: '#fbbf24', route: '#/lab/mathematics', blurb: 'Graph plotter, draggable geometry, quadrilaterals, statistics and probability.' },
   { id: 'space', name: 'Space Lab', short: 'Space', icon: 'planet', color: '#60a5fa', route: '#/lab/space', blurb: 'Solar system, moon phases, gravity comparisons and orbits.', phase: 8 },
   { id: 'engineering', name: 'Engineering Lab', short: 'Engineering', icon: 'gear', color: '#f472b6', route: '#/lab/engineering', blurb: 'Levers, pulleys, inclined planes, gears and bridge structures.', phase: 8 },
 ];
 
 const P = 'physics';
+const M = 'mathematics';
 const ready = (o) => ({ status: 'ready', level: 9, ...o });
 const planned = (o) => ({ status: 'planned', level: 9, ...o });
 
@@ -51,6 +52,27 @@ export const ITEMS = [
     keywords: 'series parallel circuit equivalent resistance bulb brightness current divider voltage', covers: ['Series circuits', 'Parallel circuits'], level: 10 }),
   planned({ id: 'phy-circuit-builder', subject: P, category: 'Electricity', title: 'Circuit Builder Board', icon: 'circuit', phase: 4, summary: 'Place and wire batteries, bulbs, resistors and switches on a grid; the solver checks the circuit.', keywords: 'circuit builder board wire battery switch bulb resistor' }),
   planned({ id: 'phy-charge', subject: P, category: 'Electricity', title: 'Electric Charge & Fields', icon: 'atom', phase: 4, summary: 'Like and unlike charges, Coulomb’s law and field lines.', keywords: 'electric charge coulomb field static' }),
+
+  // ---------------- Mathematics ----------------
+  ready({ id: 'mat-quadratic', subject: M, category: 'Algebra & Graphs', title: 'Quadratic Graph Explorer', icon: 'chart', module: 'quadratic.js', level: 10,
+    summary: 'Change a, b and c in y = ax² + bx + c and see the parabola, its roots, vertex and discriminant respond.',
+    keywords: 'quadratic parabola roots discriminant vertex graph plotter polynomial equation algebra zeroes', covers: ['Quadratic polynomials', 'Roots and discriminant', 'Graph of a parabola'] }),
+  ready({ id: 'mat-quadrilateral', subject: M, category: 'Geometry', title: 'Quadrilateral Explorer', icon: 'grid', module: 'quadrilateral.js', level: 9,
+    summary: 'Drag the corners of a quadrilateral; sides, angles, diagonals, area and the shape’s name update live.',
+    keywords: 'quadrilateral parallelogram rectangle rhombus square kite trapezium angle sum diagonals mid-point theorem area perimeter geometry', covers: ['Angle sum property', 'Types of quadrilaterals', 'Mid-point theorem', 'Area and perimeter'] }),
+  ready({ id: 'mat-trig', subject: M, category: 'Trigonometry', title: 'Trigonometry on the Unit Circle', icon: 'target', module: 'trigonometry.js', level: 10,
+    summary: 'Drag a point round the unit circle to see sin, cos and tan as lengths, and use them to find the sides of a right triangle.',
+    keywords: 'trigonometry sine cosine tangent unit circle angle ratio identity right triangle sin cos tan', covers: ['Trigonometric ratios', 'Standard angles', 'sin² + cos² = 1'] }),
+  ready({ id: 'mat-statistics', subject: M, category: 'Statistics & Probability', title: 'Statistics Lab', icon: 'chart', module: 'statistics.js', level: 9,
+    summary: 'Enter or click in data and see the mean, median, mode, quartiles, standard deviation, box plot and frequency table.',
+    keywords: 'statistics mean median mode range quartile standard deviation outlier box plot dot plot frequency data', covers: ['Mean, median and mode', 'Measures of spread', 'Frequency tables', 'Outliers'] }),
+  ready({ id: 'mat-probability', subject: M, category: 'Statistics & Probability', title: 'Probability Lab', icon: 'dice', module: 'probability.js', level: 9,
+    summary: 'Toss coins and roll dice thousands of times and watch relative frequency settle towards the theoretical probability.',
+    keywords: 'probability coin die dice relative frequency experimental theoretical law of large numbers chance event outcome', covers: ['Theoretical probability', 'Experimental probability', 'Law of large numbers'] }),
+  planned({ id: 'mat-pythagoras', subject: M, category: 'Geometry', title: 'Pythagoras Explorer', icon: 'grid', phase: 5, summary: 'Squares on the sides of a right triangle, with a dynamic proof that a² + b² = c².', keywords: 'pythagoras theorem right triangle hypotenuse' }),
+  planned({ id: 'mat-triangles', subject: M, category: 'Geometry', title: 'Triangle Explorer', icon: 'target', phase: 5, summary: 'Draggable triangles with angle sum, congruence and centres.', keywords: 'triangle congruence angle sum centroid circumcentre' }),
+  planned({ id: 'mat-linear', subject: M, category: 'Algebra & Graphs', title: 'Linear Equations & Coordinate Geometry', icon: 'chart', phase: 5, summary: 'Lines, slopes and the intersection of two linear equations on a coordinate board.', keywords: 'linear equation slope gradient coordinate geometry intersection simultaneous' }),
+  planned({ id: 'mat-circles', subject: M, category: 'Geometry', title: 'Circles & Angles', icon: 'target', phase: 5, summary: 'Chords, tangents and the angle-in-a-semicircle theorem with draggable points.', keywords: 'circle chord tangent arc angle semicircle' }),
 ];
 
 export const ROUTES_EXTRA = [

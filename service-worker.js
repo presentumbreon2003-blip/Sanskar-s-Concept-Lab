@@ -2,7 +2,7 @@
    Bump CACHE_VERSION on every release: the old cache is deleted on activate
    and users are offered an update (see js/core/pwa.js). Paths are relative so it works
    from any GitHub Pages sub-folder. The precache list is checked by tests/check-precache.mjs. */
-const CACHE_VERSION = 'conceptlab-v0.4.2';
+const CACHE_VERSION = 'conceptlab-v0.5.0';
 
 const PRECACHE = [
   './',
@@ -18,6 +18,8 @@ const PRECACHE = [
   'phase.js', 'page-settings.js', 'studio.js',
   'physics-math.js', 'motion.js', 'newton2.js', 'energy.js',
   'waves.js', 'refraction.js', 'ohm.js', 'series-parallel.js',
+  'maths-math.js', 'quadratic.js', 'quadrilateral.js', 'trigonometry.js',
+  'statistics.js', 'probability.js',
   'catalog.js', 'challenges.js', 'discoveries.js', 'formulas.js',
   'icon.svg', 'icon-192.png', 'icon-512.png',
   'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon-32.png',
