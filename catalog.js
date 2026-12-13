@@ -4,8 +4,8 @@
 
 export const SUBJECTS = [
   { id: 'physics', name: 'Physics Lab', short: 'Physics', icon: 'atom', color: '#22d3ee', route: '#/lab/physics', blurb: 'Motion, forces, energy, waves, optics and electricity — with live simulations and graphs.' },
-  { id: 'chemistry', name: 'Chemistry Lab', short: 'Chemistry', icon: 'flask', color: '#a78bfa', route: '#/lab/chemistry', blurb: 'Periodic table, atom builder, bonding and an algorithmic equation balancer.', phase: 6 },
-  { id: 'biology', name: 'Biology Lab', short: 'Biology', icon: 'cell', color: '#34d399', route: '#/lab/biology', blurb: 'Clickable cells, organelles, organ systems, photosynthesis and ecosystems.', phase: 7 },
+  { id: 'chemistry', name: 'Chemistry Lab', short: 'Chemistry', icon: 'flask', color: '#a78bfa', route: '#/lab/chemistry', blurb: 'Titration and pH, gas laws, reaction rates, atomic structure and an algorithmic equation balancer.' },
+  { id: 'biology', name: 'Biology Lab', short: 'Biology', icon: 'cell', color: '#34d399', route: '#/lab/biology', blurb: 'Punnett squares, photosynthesis, population growth, osmosis and enzymes.' },
   { id: 'mathematics', name: 'Mathematics Lab', short: 'Maths', icon: 'sigma', color: '#fbbf24', route: '#/lab/mathematics', blurb: 'Graph plotter, draggable geometry, quadrilaterals, statistics and probability.' },
   { id: 'space', name: 'Space Lab', short: 'Space', icon: 'planet', color: '#60a5fa', route: '#/lab/space', blurb: 'Solar system, moon phases, gravity comparisons and orbits.', phase: 8 },
   { id: 'engineering', name: 'Engineering Lab', short: 'Engineering', icon: 'gear', color: '#f472b6', route: '#/lab/engineering', blurb: 'Levers, pulleys, inclined planes, gears and bridge structures.', phase: 8 },
@@ -13,6 +13,8 @@ export const SUBJECTS = [
 
 const P = 'physics';
 const M = 'mathematics';
+const C = 'chemistry';
+const B = 'biology';
 const ready = (o) => ({ status: 'ready', level: 9, ...o });
 const planned = (o) => ({ status: 'planned', level: 9, ...o });
 
@@ -73,6 +75,44 @@ export const ITEMS = [
   planned({ id: 'mat-triangles', subject: M, category: 'Geometry', title: 'Triangle Explorer', icon: 'target', phase: 5, summary: 'Draggable triangles with angle sum, congruence and centres.', keywords: 'triangle congruence angle sum centroid circumcentre' }),
   planned({ id: 'mat-linear', subject: M, category: 'Algebra & Graphs', title: 'Linear Equations & Coordinate Geometry', icon: 'chart', phase: 5, summary: 'Lines, slopes and the intersection of two linear equations on a coordinate board.', keywords: 'linear equation slope gradient coordinate geometry intersection simultaneous' }),
   planned({ id: 'mat-circles', subject: M, category: 'Geometry', title: 'Circles & Angles', icon: 'target', phase: 5, summary: 'Chords, tangents and the angle-in-a-semicircle theorem with draggable points.', keywords: 'circle chord tangent arc angle semicircle' }),
+
+  // ---------------- Chemistry ----------------
+  ready({ id: 'chem-atom', subject: C, category: 'Atoms & the Periodic Table', title: 'Atomic Structure and the Periodic Table', icon: 'atom', module: 'atomic-structure.js', level: 9,
+    summary: 'Build any of the first 20 elements; see protons, neutrons, electron shells, valency, isotopes and ions.',
+    keywords: 'atom structure proton neutron electron shell bohr model valency isotope ion periodic table configuration atomic number mass number', covers: ['Subatomic particles', 'Electronic configuration', 'Valency', 'Isotopes and ions'] }),
+  ready({ id: 'chem-balance', subject: C, category: 'Reactions & Equations', title: 'Balancing Chemical Equations', icon: 'flask', module: 'balancing.js', level: 9,
+    summary: 'Set coefficients and watch atom counts and mass on a balance scale; an algorithm can also solve it.',
+    keywords: 'balancing chemical equation coefficient conservation of mass atoms reaction reactants products law lavoisier', covers: ['Law of conservation of mass', 'Balanced equations', 'Molar mass'] }),
+  ready({ id: 'chem-titration', subject: C, category: 'Acids, Bases & Salts', title: 'Acid–Base Titration and pH', icon: 'flask', module: 'titration.js', level: 10,
+    summary: 'Titrate an acid with a base: indicator colour, pH meter and the titration curve, for strong and weak acids.',
+    keywords: 'titration ph acid base neutralisation indicator burette equivalence point phenolphthalein methyl orange strong weak buffer', covers: ['pH scale', 'Neutralisation', 'Indicators', 'Titration curves'] }),
+  ready({ id: 'chem-gas', subject: C, category: 'States of Matter', title: 'Gas Laws: Pressure, Volume and Temperature', icon: 'chart', module: 'gas-laws.js', level: 11,
+    summary: 'A cylinder with a piston: solve PV = nRT for any variable and see Boyle’s and Charles’s laws.',
+    keywords: 'gas laws boyle charles ideal gas pressure volume temperature kelvin piston molecules kinetic pv nrt', covers: ['Boyle’s law', 'Charles’s law', 'Ideal gas equation', 'Kelvin scale'] }),
+  ready({ id: 'chem-rate', subject: C, category: 'Reactions & Equations', title: 'Rate of Reaction: Temperature and Catalysts', icon: 'target', module: 'reaction-rate.js', level: 11,
+    summary: 'Particles react at a rate set by temperature, activation energy and a catalyst; compare with theory.',
+    keywords: 'rate of reaction kinetics temperature catalyst activation energy arrhenius half life collision theory first order', covers: ['Collision theory', 'Catalysts', 'Arrhenius equation', 'Half-life'] }),
+  planned({ id: 'chem-mole', subject: C, category: 'Atoms & the Periodic Table', title: 'Mole Concept Calculator', icon: 'flask', phase: 6, summary: 'Moles, mass, particles and gas volume conversions.', keywords: 'mole avogadro molar mass stoichiometry' }),
+  planned({ id: 'chem-bonding', subject: C, category: 'Bonding', title: 'Chemical Bonding Builder', icon: 'atom', phase: 6, summary: 'Ionic and covalent bonds from electron transfer and sharing.', keywords: 'ionic covalent bond electron dot lewis' }),
+  planned({ id: 'chem-electrolysis', subject: C, category: 'Reactions & Equations', title: 'Electrolysis', icon: 'flask', phase: 6, summary: 'Electrodes, ions and products of electrolysis.', keywords: 'electrolysis electrode anode cathode electroplating' }),
+  ready({ id: 'bio-genetics', subject: B, category: 'Heredity', title: 'Genetics: Punnett Squares and Inheritance', icon: 'dice', module: 'genetics.js', level: 10,
+    summary: 'Cross pea plants for one or two traits, fill the Punnett square and breed simulated offspring to compare with the expected ratios.',
+    keywords: 'genetics punnett square mendel allele genotype phenotype dominant recessive dihybrid monohybrid cross heredity test cross ratio', covers: ['Dominant and recessive', 'Genotype and phenotype', '3:1 and 9:3:3:1 ratios', 'Test cross'] }),
+  ready({ id: 'bio-photo', subject: B, category: 'Plants', title: 'Photosynthesis and Limiting Factors', icon: 'leaf', module: 'photosynthesis.js', level: 9,
+    summary: 'Change light, carbon dioxide and temperature and see which factor limits the rate of photosynthesis.',
+    keywords: 'photosynthesis light carbon dioxide temperature limiting factor blackman chlorophyll oxygen bubbles pondweed rate plant', covers: ['Photosynthesis equation', 'Limiting factors', 'Effect of temperature', 'Reading rate graphs'] }),
+  ready({ id: 'bio-population', subject: B, category: 'Ecology', title: 'Population Growth: Exponential and Logistic', icon: 'chart', module: 'population.js', level: 11,
+    summary: 'Compare unlimited exponential growth with logistic growth that levels off at the carrying capacity.',
+    keywords: 'population growth exponential logistic carrying capacity doubling time ecology habitat bacteria rabbits', covers: ['Exponential growth', 'Carrying capacity', 'Fastest growth at K/2', 'Limiting factors'] }),
+  ready({ id: 'bio-osmosis', subject: B, category: 'Cells', title: 'Osmosis in Animal and Plant Cells', icon: 'cell', module: 'osmosis.js', level: 9,
+    summary: 'Put an animal or plant cell in solutions of different strength; watch water move, the cell swell, shrink, burst or turn turgid.',
+    keywords: 'osmosis cell membrane hypotonic hypertonic isotonic turgid plasmolysis crenation burst red blood cell plant cell water potato', covers: ['Direction of water movement', 'Hypotonic, isotonic, hypertonic', 'Turgor and plasmolysis', 'Animal vs plant cells'] }),
+  ready({ id: 'bio-enzyme', subject: B, category: 'Cells', title: 'Enzymes: Temperature, pH and Substrate', icon: 'flask', module: 'enzymes.js', level: 10,
+    summary: 'See how temperature, pH and substrate concentration change the rate of four enzymes, and watch the active site distort when denatured.',
+    keywords: 'enzyme active site substrate denature temperature ph optimum michaelis menten amylase pepsin trypsin taq lock and key rate', covers: ['Lock and key model', 'Optimum temperature and pH', 'Denaturation', 'Substrate saturation'] }),
+  planned({ id: 'bio-cell', subject: B, category: 'Cells', title: 'Cell Structure Explorer', icon: 'cell', phase: 7, summary: 'Click organelles in animal and plant cells and compare them.', keywords: 'cell organelle nucleus mitochondria chloroplast membrane wall' }),
+  planned({ id: 'bio-organs', subject: B, category: 'Human body', title: 'Organ Systems', icon: 'cell', phase: 7, summary: 'Digestive, circulatory and respiratory systems with labelled organs.', keywords: 'organ system digestive circulatory respiratory heart lungs' }),
+  planned({ id: 'bio-heart', subject: B, category: 'Human body', title: 'Heart Rate and Exercise', icon: 'chart', phase: 7, summary: 'How exercise changes pulse and breathing.', keywords: 'heart rate pulse exercise breathing' }),
 ];
 
 export const ROUTES_EXTRA = [
