@@ -111,7 +111,7 @@ export default {
       g.fillStyle = cssVar('--text-2'); g.font = `600 11px ${cssVar('--font-sans')}`; g.textAlign = 'center'; g.fillText(`${st.weak ? 'Acetic acid' : 'HCl'} ${fmt(st.Ca, 2)} M, ${fmt(st.Va, 0)} mL`, fx, fy + 16);
       // pH meter
       const mx = W - Math.min(150, W * 0.28) - 10, my = 30, mw = Math.min(140, W * 0.27);
-      g.fillStyle = cssVar('--bg-2') || '#111'; g.strokeStyle = cssVar('--border-strong'); g.lineWidth = 1.5; g.beginPath(); g.roundRect(mx, my, mw, 74, 10); g.fill(); g.stroke();
+      g.fillStyle = cssVar('--surface-2') || '#111'; g.strokeStyle = cssVar('--border-strong'); g.lineWidth = 1.5; g.beginPath(); g.roundRect(mx, my, mw, 74, 10); g.fill(); g.stroke();
       g.fillStyle = cssVar('--text-3'); g.font = `600 10px ${cssVar('--font-sans')}`; g.textAlign = 'center'; g.fillText('pH METER', mx + mw / 2, my + 16);
       g.fillStyle = cssVar('--series-1'); g.font = `700 28px ${cssVar('--font-mono')}`; g.fillText(fmt(pH, 2), mx + mw / 2, my + 50);
       for (let i = 0; i <= 14; i++) { g.fillStyle = `hsl(${i < 7 ? i * 5 : 35 + (i - 7) * 30}, 80%, 55%)`; g.fillRect(mx + 8 + (i * (mw - 16)) / 15, my + 60, (mw - 16) / 15 - 1, 8); }

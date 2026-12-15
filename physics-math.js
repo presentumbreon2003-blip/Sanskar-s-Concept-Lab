@@ -114,3 +114,98 @@ export function solveCircuit(mode, V, loads, r = 0) {
   const Vt = V - I * r;
   return { complete, Req, I, terminalV: Vt, loads: loads.map((l) => (l.on ? { I: Vt / l.R, V: Vt, P: (Vt * Vt) / l.R } : { I: 0, V: 0, P: 0 })) };
 }
+
+// ================= Phase 4 additions =================
+// ---------- Collisions (1-D) ----------
+/** Velocities after a 1-D collision. e = coefficient of restitution (0 = stick together, 1 = perfectly elastic). */
+export function collide(m1, u1, m2, u2, e) {
+  const M = m1 + m2, p = m1 * u1 + m2 * u2;
+  return { v1: (p - m2 * e * (u1 - u2)) / M, v2: (p + m1 * e * (u1 - u2)) / M };
+}
+export const momentum = (m, v) => m * v;
+export const kinetic = (m, v) => 0.5 * m * v * v;
+
+// ---------- Gravitation ----------
+export const G_CONST = 6.674e-11;
+export const BODIES = {
+  mercury: { name: 'Mercury', M: 3.301e23, R: 2.4397e6 }, moon: { name: 'Moon', M: 7.342e22, R: 1.7374e6 }, mars: { name: 'Mars', M: 6.417e23, R: 3.3895e6 },
+  earth: { name: 'Earth', M: 5.972e24, R: 6.371e6 }, jupiter: { name: 'Jupiter', M: 1.898e27, R: 6.9911e7 },
+};
+/** Gravitational field strength (m/s²) at height h above the surface. */
+export const surfaceG = (M, R, h = 0) => (G_CONST * M) / Math.pow(R + h, 2);
+export const gravForce = (m1, m2, r) => (G_CONST * m1 * m2) / (r * r);
+export const fallTime = (h, g) => Math.sqrt((2 * h) / g);
+export const impactSpeed = (h, g) => Math.sqrt(2 * g * h);
+
+// ---------- Circular motion ----------
+export const centripetalAcc = (v, r) => (v * v) / r;
+export const centripetalForce = (m, v, r) => (m * v * v) / r;
+export const circPeriod = (v, r) => (2 * Math.PI * r) / v;
+
+// ---------- Work and power on a pulled box ----------
+/** A box pulled from rest along rough ground by force F at angle theta (degrees above horizontal) over distance s. */
+export function pullBox({ F, theta, m, mu, s, g = G_EARTH }) {
+  const th = (theta * Math.PI) / 180, normal = Math.max(0, m * g - F * Math.sin(th)), friction = mu * normal;
+  const wApplied = F * Math.cos(th) * s, wFriction = friction * s, wNet = wApplied - wFriction;
+  const moves = F * Math.cos(th) > friction, a = moves ? (F * Math.cos(th) - friction) / m : 0;
+  const t = moves && s > 0 ? Math.sqrt((2 * s) / a) : 0, v = moves ? Math.sqrt(2 * a * s) : 0;
+  return { normal, friction, wApplied, wFriction, wNet, moves, a, t, v, power: t > 0 ? wApplied / t : 0, ke: moves ? 0.5 * m * v * v : 0 };
+}
+
+// ---------- Mirrors and lenses (Cartesian sign convention) ----------
+/** Mirror: object distance u (cm, positive = in front of the mirror). Returns v (negative = in front), magnification m. */
+export function mirrorImage(type, fAbs, u) {
+  if (type === 'plane') return { v: u, m: 1, real: false, inverted: false, atInfinity: false };
+  const f = type === 'concave' ? -fAbs : fAbs, U = -u;
+  if (Math.abs(U - f) < 1e-9) return { v: Infinity, m: Infinity, real: true, inverted: true, atInfinity: true };
+  const v = 1 / (1 / f - 1 / U), m = -v / U;
+  return { v, m, real: v < 0, inverted: m < 0, atInfinity: false };
+}
+/** Thin lens: u positive = object in front. v positive = image on the far side (real). */
+export function lensImage(type, fAbs, u) {
+  const f = type === 'convex' ? fAbs : -fAbs, U = -u;
+  if (Math.abs(U + f) < 1e-9) return { v: Infinity, m: Infinity, real: true, inverted: true, atInfinity: true };
+  const v = 1 / (1 / f + 1 / U), m = v / U;
+  return { v, m, real: v > 0, inverted: m < 0, atInfinity: false };
+}
+export function imageNature({ m, real, inverted, atInfinity }) {
+  if (atInfinity) return 'at infinity';
+  const size = Math.abs(m) > 1.005 ? 'enlarged' : Math.abs(m) < 0.995 ? 'diminished' : 'same size';
+  return `${real ? 'real' : 'virtual'}, ${inverted ? 'inverted' : 'erect'}, ${size}`;
+}
+
+// ---------- Electrostatics ----------
+export const K_COULOMB = 8.9875e9;
+/** Force between two point charges (N); positive = repulsion. q in coulombs. */
+export const coulomb = (q1, q2, r) => (K_COULOMB * q1 * q2) / (r * r);
+/** Electric field vector (N/C) at (x, y) from a list of charges [{q, x, y}]. */
+export function fieldAt(charges, x, y) {
+  let ex = 0, ey = 0;
+  for (const c of charges) { const dx = x - c.x, dy = y - c.y, r2 = dx * dx + dy * dy, r = Math.sqrt(r2); if (r < 1e-9) continue; const k = (K_COULOMB * c.q) / (r2 * r); ex += k * dx; ey += k * dy; }
+  return { ex, ey, mag: Math.hypot(ex, ey) };
+}
+
+// ---------- Circuit builder (fixed topologies of three resistors) ----------
+export const TOPOLOGIES = {
+  series: 'All three in series',
+  parallel: 'All three in parallel',
+  r1ThenPar: 'R1 in series with (R2 ∥ R3)',
+  parThenR3: '(R1 ∥ R2) in series with R3',
+};
+/** closed[i] = switch on resistor i is closed. Returns per-resistor V, I, P and the totals. */
+export function solveBuilder(topology, V, R, closed) {
+  const out = R.map((r, i) => ({ r, on: closed[i], V: 0, I: 0, P: 0 }));
+  const finish = (I, Req) => { out.forEach((o) => { o.P = o.V * o.I; }); return { parts: out, I, Req, P: V * I }; };
+  const par = (idx) => { const act = idx.filter((i) => closed[i]); if (!act.length) return { open: true, R: Infinity, act }; return { open: false, R: 1 / act.reduce((a, i) => a + 1 / R[i], 0), act }; };
+  if (topology === 'series') {
+    if (closed.some((c) => !c)) return finish(0, Infinity);
+    const Req = R[0] + R[1] + R[2], I = V / Req; out.forEach((o) => { o.I = I; o.V = I * o.r; }); return finish(I, Req);
+  }
+  if (topology === 'parallel') {
+    const g = par([0, 1, 2]); if (g.open) return finish(0, Infinity);
+    g.act.forEach((i) => { out[i].V = V; out[i].I = V / R[i]; }); return finish(V / g.R, g.R);
+  }
+  const single = topology === 'r1ThenPar' ? 0 : 2, pair = topology === 'r1ThenPar' ? [1, 2] : [0, 1], g = par(pair);
+  if (!closed[single] || g.open) return finish(0, Infinity);
+  const Req = R[single] + g.R, I = V / Req; out[single].I = I; out[single].V = I * R[single]; const Vp = I * g.R; g.act.forEach((i) => { out[i].V = Vp; out[i].I = Vp / R[i]; }); return finish(I, Req);
+}

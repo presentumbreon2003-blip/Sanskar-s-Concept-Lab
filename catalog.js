@@ -7,14 +7,16 @@ export const SUBJECTS = [
   { id: 'chemistry', name: 'Chemistry Lab', short: 'Chemistry', icon: 'flask', color: '#a78bfa', route: '#/lab/chemistry', blurb: 'Titration and pH, gas laws, reaction rates, atomic structure and an algorithmic equation balancer.' },
   { id: 'biology', name: 'Biology Lab', short: 'Biology', icon: 'cell', color: '#34d399', route: '#/lab/biology', blurb: 'Punnett squares, photosynthesis, population growth, osmosis and enzymes.' },
   { id: 'mathematics', name: 'Mathematics Lab', short: 'Maths', icon: 'sigma', color: '#fbbf24', route: '#/lab/mathematics', blurb: 'Graph plotter, draggable geometry, quadrilaterals, statistics and probability.' },
-  { id: 'space', name: 'Space Lab', short: 'Space', icon: 'planet', color: '#60a5fa', route: '#/lab/space', blurb: 'Solar system, moon phases, gravity comparisons and orbits.', phase: 8 },
-  { id: 'engineering', name: 'Engineering Lab', short: 'Engineering', icon: 'gear', color: '#f472b6', route: '#/lab/engineering', blurb: 'Levers, pulleys, inclined planes, gears and bridge structures.', phase: 8 },
+  { id: 'space', name: 'Space Lab', short: 'Space', icon: 'planet', color: '#60a5fa', route: '#/lab/space', blurb: 'Kepler’s laws of orbits and the rocket equation, with more space activities planned.' },
+  { id: 'engineering', name: 'Engineering Lab', short: 'Engineering', icon: 'gear', color: '#f472b6', route: '#/lab/engineering', blurb: 'Levers, pulleys, inclined planes, gears and bridge structures.' },
 ];
 
 const P = 'physics';
 const M = 'mathematics';
 const C = 'chemistry';
 const B = 'biology';
+const S = 'space';
+const E = 'engineering';
 const ready = (o) => ({ status: 'ready', level: 9, ...o });
 const planned = (o) => ({ status: 'planned', level: 9, ...o });
 
@@ -29,11 +31,18 @@ export const ITEMS = [
   ready({ id: 'phy-energy', subject: P, category: 'Mechanics', title: 'Energy Pendulum', icon: 'pendulum', module: 'energy.js',
     summary: 'A real pendulum model showing potential, kinetic and total mechanical energy — and what air resistance does to it.',
     keywords: 'energy kinetic potential conservation of energy pendulum mechanical energy work gravity', covers: ['Energy', 'Conservation of energy', 'Work'] }),
-  planned({ id: 'phy-newton3', subject: P, category: 'Mechanics', title: "Newton's Third Law & Momentum", icon: 'force', phase: 4, summary: 'Collisions on an air track — action–reaction pairs and conservation of momentum.', keywords: 'momentum collision third law action reaction impulse' }),
-  planned({ id: 'phy-gravitation', subject: P, category: 'Mechanics', title: 'Gravitation & Free Fall', icon: 'planet', phase: 4, summary: "Universal law of gravitation, free fall and weight on different planets.", keywords: 'gravitation gravity free fall weight g universal law' }),
-  planned({ id: 'phy-circular', subject: P, category: 'Mechanics', title: 'Circular Motion', icon: 'target', phase: 4, summary: 'Uniform circular motion, centripetal acceleration and changing direction of velocity.', keywords: 'circular motion centripetal' }),
-  planned({ id: 'phy-power', subject: P, category: 'Mechanics', title: 'Work & Power', icon: 'zap', phase: 4, summary: 'Lift loads at different rates to compare work done and power.', keywords: 'work power watt joule' }),
-  planned({ id: 'phy-machines', subject: P, category: 'Mechanics', title: 'Simple Machines & Mechanical Advantage', icon: 'gear', phase: 8, summary: 'Levers, pulleys and inclined planes (shared with the Engineering Lab).', keywords: 'simple machines mechanical advantage lever pulley inclined plane' }),
+  ready({ id: 'phy-newton3', subject: P, category: 'Mechanics', title: 'Newton’s Third Law & Momentum', icon: 'force', module: 'momentum.js', level: 9,
+    summary: 'Collide two carts on an air track: change masses, velocities and elasticity and check that total momentum is conserved and the forces are equal and opposite.',
+    keywords: 'momentum collision third law action reaction impulse elastic inelastic conservation air track cart', covers: ['Newton’s third law', 'Momentum', 'Conservation of momentum', 'Elastic and inelastic collisions'] }),
+  ready({ id: 'phy-gravitation', subject: P, category: 'Mechanics', title: 'Gravitation & Free Fall', icon: 'planet', module: 'gravitation.js', level: 9,
+    summary: 'Drop a ball on Mercury, the Moon, Mars, Earth or Jupiter and race it against Earth; g is calculated from the planet’s mass and radius.',
+    keywords: 'gravitation gravity free fall weight g universal law newton planets moon mars jupiter inverse square', covers: ['Universal law of gravitation', 'Free fall', 'Mass and weight', 'g on other planets'] }),
+  ready({ id: 'phy-circular', subject: P, category: 'Mechanics', title: 'Circular Motion', icon: 'target', module: 'circular.js', level: 9,
+    summary: 'A ball on a string: centripetal acceleration and force, period and angular speed, and what happens when the string is cut.',
+    keywords: 'circular motion centripetal acceleration force period frequency angular speed tangent string', covers: ['Uniform circular motion', 'Centripetal force', 'Period and frequency', 'Newton’s first law'] }),
+  ready({ id: 'phy-power', subject: P, category: 'Mechanics', title: 'Work & Power', icon: 'zap', module: 'work-power.js', level: 9,
+    summary: 'Pull a box at an angle over rough ground and compare the work you do, the work lost to friction, the energy gained and the power.',
+    keywords: 'work power joule watt energy friction angle force distance kinetic', covers: ['Work done by a force', 'Work–energy', 'Power', 'Friction'] }),
 
   // ---------------- Physics: waves & optics ----------------
   ready({ id: 'phy-waves', subject: P, category: 'Waves & Optics', title: 'Wave Properties', icon: 'wave', module: 'waves.js',
@@ -42,8 +51,12 @@ export const ITEMS = [
   ready({ id: 'phy-refraction', subject: P, category: 'Waves & Optics', title: 'Refraction & Snell’s Law', icon: 'prism', module: 'refraction.js',
     summary: 'Shine a ray between media, change the angle of incidence and refractive indices, and discover total internal reflection.',
     keywords: 'refraction snell law refractive index critical angle total internal reflection light ray glass water reflection', covers: ['Reflection', 'Refraction'] }),
-  planned({ id: 'phy-mirrors', subject: P, category: 'Waves & Optics', title: 'Mirrors & Ray Diagrams', icon: 'eye', phase: 4, summary: 'Plane, concave and convex mirrors with draggable objects and live ray diagrams.', keywords: 'mirror concave convex plane ray diagram image focal length' }),
-  planned({ id: 'phy-lenses', subject: P, category: 'Waves & Optics', title: 'Lenses & Image Formation', icon: 'eye', phase: 4, summary: 'Convex and concave lenses — lens formula, magnification and ray diagrams.', keywords: 'lens convex concave lens formula magnification image' }),
+  ready({ id: 'phy-mirrors', subject: P, category: 'Waves & Optics', title: 'Mirrors & Ray Diagrams', icon: 'eye', module: 'mirrors.js', level: 10,
+    summary: 'Plane, concave and convex mirrors: ray diagrams, the mirror formula, magnification and the nature of the image.',
+    keywords: 'mirror concave convex plane ray diagram focal length image magnification reflection real virtual', covers: ['Reflection', 'Mirror formula', 'Magnification', 'Image formation'] }),
+  ready({ id: 'phy-lenses', subject: P, category: 'Waves & Optics', title: 'Lenses & Image Formation', icon: 'eye', module: 'lenses.js', level: 10,
+    summary: 'Convex and concave lenses: ray diagrams, the lens formula, magnification, power and the magnifying glass.',
+    keywords: 'lens convex concave ray diagram focal length image magnification power dioptre magnifying glass', covers: ['Lens formula', 'Magnification', 'Power of a lens', 'Image formation'] }),
 
   // ---------------- Physics: electricity ----------------
   ready({ id: 'phy-ohm', subject: P, category: 'Electricity', title: "Ohm's Law Bench", icon: 'zap', module: 'ohm.js',
@@ -52,8 +65,12 @@ export const ITEMS = [
   ready({ id: 'phy-series-parallel', subject: P, category: 'Electricity', title: 'Series & Parallel Circuits', icon: 'circuit', module: 'series-parallel.js',
     summary: 'Compare bulbs in series and parallel. Switch bulbs off, change resistances and see currents and brightness change.',
     keywords: 'series parallel circuit equivalent resistance bulb brightness current divider voltage', covers: ['Series circuits', 'Parallel circuits'], level: 10 }),
-  planned({ id: 'phy-circuit-builder', subject: P, category: 'Electricity', title: 'Circuit Builder Board', icon: 'circuit', phase: 4, summary: 'Place and wire batteries, bulbs, resistors and switches on a grid; the solver checks the circuit.', keywords: 'circuit builder board wire battery switch bulb resistor' }),
-  planned({ id: 'phy-charge', subject: P, category: 'Electricity', title: 'Electric Charge & Fields', icon: 'atom', phase: 4, summary: 'Like and unlike charges, Coulomb’s law and field lines.', keywords: 'electric charge coulomb field static' }),
+  ready({ id: 'phy-circuit-builder', subject: P, category: 'Electricity', title: 'Circuit Builder Board', icon: 'circuit', module: 'circuit-builder.js', level: 10,
+    summary: 'Connect three resistors in series, parallel or a mixture, switch them on and off, and check Kirchhoff’s rules and the power balance.',
+    keywords: 'circuit builder resistor series parallel mixed kirchhoff voltage current power switch battery', covers: ['Series and parallel', 'Ohm’s law', 'Kirchhoff’s rules', 'Power'] }),
+  ready({ id: 'phy-charge', subject: P, category: 'Electricity', title: 'Electric Charge & Fields', icon: 'atom', module: 'electrostatics.js', level: 10,
+    summary: 'Two point charges: Coulomb force, electric field lines, and a release test of attraction and repulsion.',
+    keywords: 'electric charge coulomb law field lines attraction repulsion electrostatics inverse square force', covers: ['Like and unlike charges', 'Coulomb’s law', 'Field lines', 'F = qE'] }),
 
   // ---------------- Mathematics ----------------
   ready({ id: 'mat-quadratic', subject: M, category: 'Algebra & Graphs', title: 'Quadratic Graph Explorer', icon: 'chart', module: 'quadratic.js', level: 10,
@@ -113,6 +130,31 @@ export const ITEMS = [
   planned({ id: 'bio-cell', subject: B, category: 'Cells', title: 'Cell Structure Explorer', icon: 'cell', phase: 7, summary: 'Click organelles in animal and plant cells and compare them.', keywords: 'cell organelle nucleus mitochondria chloroplast membrane wall' }),
   planned({ id: 'bio-organs', subject: B, category: 'Human body', title: 'Organ Systems', icon: 'cell', phase: 7, summary: 'Digestive, circulatory and respiratory systems with labelled organs.', keywords: 'organ system digestive circulatory respiratory heart lungs' }),
   planned({ id: 'bio-heart', subject: B, category: 'Human body', title: 'Heart Rate and Exercise', icon: 'chart', phase: 7, summary: 'How exercise changes pulse and breathing.', keywords: 'heart rate pulse exercise breathing' }),
+
+  // ---------------- Space ----------------
+  ready({ id: 'space-orbits', subject: S, category: 'Orbits', title: 'Orbits and Kepler’s Laws', icon: 'planet', module: 'orbits.js', level: 11,
+    summary: 'Planets and a comet on real elliptical orbits: see equal areas in equal times, the speed changing, and T² = a³ with your own star mass.',
+    keywords: 'kepler orbit ellipse eccentricity perihelion aphelion period semi-major axis planet comet halley equal areas gravity vis-viva', covers: ['Elliptical orbits', 'Equal areas in equal times', 'T² = a³', 'Orbital speed'] }),
+  ready({ id: 'space-rocket', subject: S, category: 'Spaceflight', title: 'Rocket Launch and the Rocket Equation', icon: 'zap', module: 'rocket.js', level: 11,
+    summary: 'Design a rocket (mass, fuel, exhaust speed, burn rate), launch it and compare its real speed with the rocket equation to see the gravity loss.',
+    keywords: 'rocket thrust tsiolkovsky delta v exhaust velocity fuel mass ratio escape velocity orbit launch gravity loss newton third law', covers: ['Thrust and Newton’s third law', 'Thrust-to-weight ratio', 'Rocket equation', 'Escape and orbital speed'] }),
+  planned({ id: 'space-solar', subject: S, category: 'Solar system', title: 'Solar System Explorer', icon: 'planet', phase: 9, summary: 'Planet data, sizes and distances with an information panel.', keywords: 'solar system planets sun moon distance size' }),
+  planned({ id: 'space-moon', subject: S, category: 'Earth and Moon', title: 'Moon Phases and Eclipses', icon: 'sun', phase: 9, summary: 'Why the Moon changes shape, with a top-down view of the Sun, Earth and Moon.', keywords: 'moon phases eclipse earth rotation revolution seasons' }),
+
+  // ---------------- Engineering ----------------
+  ready({ id: 'eng-machines', subject: E, category: 'Machines', title: 'Levers and Pulleys', icon: 'gear', module: 'machines.js', level: 9,
+    summary: 'Move the fulcrum, load and effort on a lever, or add strands to a pulley system, and see the effort, mechanical advantage and work change.',
+    keywords: 'lever pulley mechanical advantage fulcrum effort load moments class first second third work simple machine efficiency', covers: ['Mechanical advantage', 'Classes of lever', 'Principle of moments', 'Work in = work out'] }),
+  ready({ id: 'eng-gears', subject: E, category: 'Machines', title: 'Gear Trains', icon: 'gear', module: 'gears.js', level: 10,
+    summary: 'Choose the teeth on one or two pairs of gears and see the output speed, torque and direction on turning gears.',
+    keywords: 'gear ratio teeth torque speed rpm compound gear train direction bicycle transmission', covers: ['Gear ratio', 'Speed and torque trade-off', 'Direction of rotation', 'Compound trains'] }),
+  ready({ id: 'eng-beam', subject: E, category: 'Structures', title: 'Beams and Bridges', icon: 'layers', module: 'beam.js', level: 11,
+    summary: 'Load a simply supported beam and see the bending moment, stress, deflection and safety factor for different materials and sizes.',
+    keywords: 'beam bridge bending moment stress deflection young modulus yield safety factor steel wood structure load second moment of area', covers: ['Bending moment', 'Stress and strain', 'Young’s modulus', 'Safety factor'] }),
+  ready({ id: 'eng-logic', subject: E, category: 'Electronics', title: 'Logic Gates and a Half Adder', icon: 'circuit', module: 'logic-gates.js', level: 10,
+    summary: 'Switch the inputs of AND, OR, NOT, NAND, NOR and XOR gates, read the truth table and see a half adder add two bits.',
+    keywords: 'logic gates and or not nand nor xor truth table binary half adder boolean digital electronics', covers: ['Logic gates', 'Truth tables', 'Binary addition'] }),
+  planned({ id: 'eng-incline', subject: E, category: 'Machines', title: 'Inclined Plane', icon: 'force', phase: 9, summary: 'Ramps and mechanical advantage.', keywords: 'inclined plane ramp wedge screw mechanical advantage' }),
 ];
 
 export const ROUTES_EXTRA = [
