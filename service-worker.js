@@ -2,7 +2,7 @@
    Bump CACHE_VERSION on every release: the old cache is deleted on activate
    and users are offered an update (see js/core/pwa.js). Paths are relative so it works
    from any GitHub Pages sub-folder. The precache list is checked by tests/check-precache.mjs. */
-const CACHE_VERSION = 'conceptlab-v0.8.0';
+const CACHE_VERSION = 'conceptlab-v0.9.0';
 
 const PRECACHE = [
   './',
@@ -15,7 +15,7 @@ const PRECACHE = [
   'chart-engine.js', 'experiment-engine.js', 'simulation-engine.js',
   'about.js', 'page-achievements.js', 'bookmarks.js', 'experiment.js', 'explore.js',
   'page-formulas.js', 'home.js', 'lab.js', 'learning.js', 'notes.js',
-  'phase.js', 'page-settings.js', 'studio.js',
+  'tools.js', 'quizzes.js', 'page-settings.js', 'studio.js',
   'physics-math.js', 'motion.js', 'newton2.js', 'energy.js',
   'waves.js', 'refraction.js', 'ohm.js', 'series-parallel.js',
   'maths-math.js', 'quadratic.js', 'quadrilateral.js', 'trigonometry.js',
@@ -24,6 +24,7 @@ const PRECACHE = [
   'gas-laws.js', 'reaction-rate.js',
   'momentum.js', 'gravitation.js', 'circular.js', 'work-power.js', 'mirrors.js', 'lenses.js', 'circuit-builder.js', 'electrostatics.js',
   'space-math.js', 'eng-math.js',
+  'tools-math.js', 'quiz.js', 'questions.js',
   'orbits.js', 'rocket.js', 'machines.js', 'gears.js', 'beam.js', 'logic-gates.js',
   'bio-math.js', 'genetics.js', 'photosynthesis.js', 'population.js', 'osmosis.js', 'enzymes.js',
   'catalog.js', 'challenges.js', 'discoveries.js', 'formulas.js',

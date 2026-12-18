@@ -256,3 +256,9 @@ a.list-item:hover { text-decoration: none; border-color: var(--border-strong); b
 .daily { display: flex; gap: var(--sp-4); align-items: flex-start; }
 .daily .d-ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-2-soft); color: var(--cl-violet-400); flex: none; }
 .daily .d-ico svg { width: 22px; height: 22px; }
+
+/* Inputs in one line with small words between them (Quick calculators) */
+.inline-fields { flex-wrap: nowrap; align-items: flex-end; gap: var(--sp-2); }
+.inline-fields .field { flex: 1 1 0; min-width: 0; }
+.inline-fields > span { padding-bottom: 12px; color: var(--text-2); white-space: nowrap; font-size: var(--fs-sm); }
+@media (max-width: 520px) { .inline-fields { flex-wrap: wrap; } .inline-fields > span { padding-bottom: 0; } }

@@ -6,8 +6,8 @@
 
 ConceptLab is an offline-first, installable learning platform for science, mathematics and engineering. Every simulation is driven by real equations: change an input and the calculated result changes with it. Default level is CBSE Class 9, with content labelled for Classes 6–12.
 
-> **Status: v0.8.0 — build phases 1–8 (of 12).**
-> The app shell, design system, storage, search, Formula Library, notes, progress tracking, achievements, backup/restore, PWA/offline support and **36 interactive experiments (15 Physics, 5 Mathematics, 5 Chemistry, 5 Biology, 2 Space, 4 Engineering)** are complete and tested. The rest of the Space and Engineering laboratories (solar system, Moon phases, inclined plane), the rest of the Mathematics Lab (Pythagoras, triangles, linear equations, circles), the Scientific Tools, and the Quiz system are **not built yet**. They are clearly labelled "in development" inside the app rather than filled with mock-ups. See [docs/FEATURES.md](docs/FEATURES.md) and [TESTING_REPORT.md](TESTING_REPORT.md).
+> **Status: v0.9.0 — build phases 1–10 (of 12).**
+> The app shell, design system, storage, search, Formula Library, notes, progress tracking, achievements, backup/restore, PWA/offline support and **36 interactive experiments (15 Physics, 5 Mathematics, 5 Chemistry, 5 Biology, 2 Space, 4 Engineering)** are complete and tested. The **Scientific Tools** (calculator, unit converter, significant figures, quick calculators, graph tool) and the **Quiz system** (100 questions, timed tests, mistake notebook, spaced revision) are also done. A few planned experiments (solar system, Moon phases, inclined plane, the rest of the Mathematics Lab and some Biology and Chemistry topics) are **not built yet**; they are clearly labelled "planned" inside the app rather than filled with mock-ups. See [docs/FEATURES.md](docs/FEATURES.md) and [TESTING_REPORT.md](TESTING_REPORT.md).
 
 ## What works today
 

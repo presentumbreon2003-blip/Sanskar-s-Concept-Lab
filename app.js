@@ -110,8 +110,8 @@ route('/learning', page('./learning.js'));
 route('/settings', page('./page-settings.js'));
 route('/about', page('./about.js'));
 route('/studio', page('./studio.js'));
-route('/tools', page('./phase.js'), { which: 'tools' });
-route('/quizzes', page('./phase.js'), { which: 'quizzes' });
+route('/tools', page('./tools.js'));
+route('/quizzes', page('./quizzes.js'));
 route('/achievements', page('./page-achievements.js'));
 
 let navToken = 0;

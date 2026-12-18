@@ -138,3 +138,4 @@ body::before {
 /* Mobile bottom bar (hidden on desktop) */
 .bottombar { display: none; }
 .drawer-scrim { display: none; }
+[hidden] { display: none !important; }

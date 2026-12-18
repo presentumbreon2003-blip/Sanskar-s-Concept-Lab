@@ -8,7 +8,7 @@ export const SUBJECTS = [
   { id: 'biology', name: 'Biology Lab', short: 'Biology', icon: 'cell', color: '#34d399', route: '#/lab/biology', blurb: 'Punnett squares, photosynthesis, population growth, osmosis and enzymes.' },
   { id: 'mathematics', name: 'Mathematics Lab', short: 'Maths', icon: 'sigma', color: '#fbbf24', route: '#/lab/mathematics', blurb: 'Graph plotter, draggable geometry, quadrilaterals, statistics and probability.' },
   { id: 'space', name: 'Space Lab', short: 'Space', icon: 'planet', color: '#60a5fa', route: '#/lab/space', blurb: 'Kepler’s laws of orbits and the rocket equation, with more space activities planned.' },
-  { id: 'engineering', name: 'Engineering Lab', short: 'Engineering', icon: 'gear', color: '#f472b6', route: '#/lab/engineering', blurb: 'Levers, pulleys, inclined planes, gears and bridge structures.' },
+  { id: 'engineering', name: 'Engineering Lab', short: 'Engineering', icon: 'gear', color: '#f472b6', route: '#/lab/engineering', blurb: 'Levers and pulleys, gear trains, beams and bridges, and logic gates.' },
 ];
 
 const P = 'physics';
