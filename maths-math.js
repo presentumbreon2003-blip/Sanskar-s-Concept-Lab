@@ -174,3 +174,22 @@ export function classifyQuad(pts, tol = 0.01) {
   if (pAB_DC || pBC_AD) return { name: 'Trapezium', reasons: ['Exactly one pair of opposite sides is parallel.'] };
   return { name: m.convex ? 'General quadrilateral' : 'General (concave) quadrilateral', reasons: ['No special pair of sides is parallel or equal.'] };
 }
+
+// ---------- Pythagoras ----------
+export const hypotenuse = (a, b) => Math.sqrt(a * a + b * b);
+/** Missing leg when the hypotenuse c and one leg a are known (null when c is not longer than a). */
+export const missingLeg = (c, a) => (c > a ? Math.sqrt(c * c - a * a) : null);
+/** Classify a triangle from its three sides: invalid, right, acute or obtuse (tolerance for decimals). */
+export function classifyTriangle(x, y, z, tol = 1e-9) {
+  const [a, b, c] = [x, y, z].sort((p, q) => p - q);
+  if (!(a > 0) || a + b <= c) return { kind: 'invalid', a, b, c };
+  const diff = a * a + b * b - c * c;
+  return { kind: Math.abs(diff) <= tol * c * c ? 'right' : diff > 0 ? 'acute' : 'obtuse', a, b, c, diff };
+}
+export const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+/** All Pythagorean triples (a < b < c ≤ limit) with whole numbers; primitive = no common factor. */
+export function pythagoreanTriples(limit) {
+  const out = [];
+  for (let a = 3; a < limit; a++) for (let b = a + 1; b < limit; b++) { const c2 = a * a + b * b, c = Math.round(Math.sqrt(c2)); if (c <= limit && c * c === c2) out.push({ a, b, c, primitive: gcd(gcd(a, b), c) === 1 }); }
+  return out.sort((p, q) => p.c - q.c || p.a - q.a);
+}

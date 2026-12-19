@@ -58,3 +58,22 @@ export const CIRCUITS = {
   HALF: { name: 'Half adder', outs: ['Sum', 'Carry'], f: (a, b) => ({ Sum: a ^ b, Carry: a & b }), note: 'Adds two bits: Sum = A XOR B, Carry = A AND B.' },
 };
 export function truthTable(key) { const c = CIRCUITS[key], rows = []; for (let a = 0; a <= 1; a++) for (let b = 0; b <= 1; b++) rows.push({ a, b, out: c.f(a, b) }); return key === 'NOT' ? rows.filter((r) => r.b === 0) : rows; }
+
+// ---------- Inclined plane ----------
+/** Forces on a block on a ramp. mass (kg), angleDeg (0–89), mu = coefficient of friction (same value static and kinetic). */
+export function incline({ mass, angleDeg, mu, g = 9.80665 }) {
+  const th = (angleDeg * Math.PI) / 180, W = mass * g, along = W * Math.sin(th), normal = W * Math.cos(th), friction = mu * normal;
+  const pushUp = along + friction;           // parallel force to move the block up at constant speed
+  const slides = Math.tan(th) > mu;          // it slides down by itself if the slope is steeper than friction can hold
+  return {
+    weight: W, along, normal, friction, pushUp, slides,
+    holdUp: slides ? along - friction : 0,          // force up the slope needed to stop it sliding down
+    pushDownNeeded: slides ? 0 : friction - along,   // force down the slope needed to start it sliding
+    ma: W / pushUp, idealMa: 1 / Math.sin(th), efficiency: along / pushUp,
+  };
+}
+/** Work (J) for a lift of height h: effort along the slope over the slope length versus lifting straight up. */
+export function inclineWork({ mass, angleDeg, mu, height, g = 9.80665 }) {
+  const r = incline({ mass, angleDeg, mu, g }), L = height / Math.sin((angleDeg * Math.PI) / 180);
+  return { length: L, workIn: r.pushUp * L, workOut: mass * g * height, ...r };
+}

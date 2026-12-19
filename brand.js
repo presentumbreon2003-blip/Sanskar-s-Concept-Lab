@@ -1,7 +1,7 @@
 // Brand components — the creator credit is a core part of Concept Lab’s identity.
 export const CREATOR = 'Sanskar Anand Sonawane';
 export const CREDIT = `Made by ${CREATOR}`;
-export const APP = { name: 'Sanskar’s Concept Lab', tagline: 'Explore. Experiment. Understand.', version: '0.9.0', build: 'Phases 9–10 · Scientific Tools and Quizzes' };
+export const APP = { name: 'Sanskar’s Concept Lab', tagline: 'Explore. Experiment. Understand.', version: '0.10.0', build: 'Phase 11 · More experiments' };
 
 // Decorative orbit + wave motif (purely visual)
 export const motifSVG = `<svg class="motif" viewBox="0 0 400 400" aria-hidden="true" focusable="false">

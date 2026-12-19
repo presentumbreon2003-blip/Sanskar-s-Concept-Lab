@@ -88,7 +88,9 @@ export const ITEMS = [
   ready({ id: 'mat-probability', subject: M, category: 'Statistics & Probability', title: 'Probability Lab', icon: 'dice', module: 'probability.js', level: 9,
     summary: 'Toss coins and roll dice thousands of times and watch relative frequency settle towards the theoretical probability.',
     keywords: 'probability coin die dice relative frequency experimental theoretical law of large numbers chance event outcome', covers: ['Theoretical probability', 'Experimental probability', 'Law of large numbers'] }),
-  planned({ id: 'mat-pythagoras', subject: M, category: 'Geometry', title: 'Pythagoras Explorer', icon: 'grid', phase: 5, summary: 'Squares on the sides of a right triangle, with a dynamic proof that a² + b² = c².', keywords: 'pythagoras theorem right triangle hypotenuse' }),
+  ready({ id: 'mat-pythagoras', subject: M, category: 'Geometry', title: 'Pythagoras Explorer', icon: 'grid', module: 'pythagoras.js', level: 9,
+    summary: 'Draw squares on the sides of a triangle, find a hypotenuse or a missing leg, and test whether three lengths make a right angle.',
+    keywords: 'pythagoras theorem right triangle hypotenuse legs squares area converse pythagorean triple acute obtuse', covers: ['Pythagoras’ theorem', 'Missing sides', 'Converse of the theorem', 'Pythagorean triples'] }),
   planned({ id: 'mat-triangles', subject: M, category: 'Geometry', title: 'Triangle Explorer', icon: 'target', phase: 5, summary: 'Draggable triangles with angle sum, congruence and centres.', keywords: 'triangle congruence angle sum centroid circumcentre' }),
   planned({ id: 'mat-linear', subject: M, category: 'Algebra & Graphs', title: 'Linear Equations & Coordinate Geometry', icon: 'chart', phase: 5, summary: 'Lines, slopes and the intersection of two linear equations on a coordinate board.', keywords: 'linear equation slope gradient coordinate geometry intersection simultaneous' }),
   planned({ id: 'mat-circles', subject: M, category: 'Geometry', title: 'Circles & Angles', icon: 'target', phase: 5, summary: 'Chords, tangents and the angle-in-a-semicircle theorem with draggable points.', keywords: 'circle chord tangent arc angle semicircle' }),
@@ -138,8 +140,12 @@ export const ITEMS = [
   ready({ id: 'space-rocket', subject: S, category: 'Spaceflight', title: 'Rocket Launch and the Rocket Equation', icon: 'zap', module: 'rocket.js', level: 11,
     summary: 'Design a rocket (mass, fuel, exhaust speed, burn rate), launch it and compare its real speed with the rocket equation to see the gravity loss.',
     keywords: 'rocket thrust tsiolkovsky delta v exhaust velocity fuel mass ratio escape velocity orbit launch gravity loss newton third law', covers: ['Thrust and Newton’s third law', 'Thrust-to-weight ratio', 'Rocket equation', 'Escape and orbital speed'] }),
-  planned({ id: 'space-solar', subject: S, category: 'Solar system', title: 'Solar System Explorer', icon: 'planet', phase: 9, summary: 'Planet data, sizes and distances with an information panel.', keywords: 'solar system planets sun moon distance size' }),
-  planned({ id: 'space-moon', subject: S, category: 'Earth and Moon', title: 'Moon Phases and Eclipses', icon: 'sun', phase: 9, summary: 'Why the Moon changes shape, with a top-down view of the Sun, Earth and Moon.', keywords: 'moon phases eclipse earth rotation revolution seasons' }),
+  ready({ id: 'space-solar', subject: S, category: 'Solar system', title: 'Solar System Explorer', icon: 'planet', module: 'solar.js', level: 9,
+    summary: 'Pick a planet to see its size, distance, year and gravity, and find your own weight, age and light travel time on it.',
+    keywords: 'solar system planets sun mercury venus earth mars jupiter saturn uranus neptune distance year gravity weight astronomical unit light travel kepler', covers: ['Planet data', 'Astronomical units', 'Year and distance (Kepler)', 'Mass and weight'] }),
+  ready({ id: 'space-moon', subject: S, category: 'Earth and Moon', title: 'Moon Phases and Eclipses', icon: 'sun', module: 'moon.js', level: 9,
+    summary: 'Move the Moon round its orbit to see each phase, then tilt the orbit to find out when solar and lunar eclipses are possible.',
+    keywords: 'moon phases eclipse solar lunar new moon full moon crescent gibbous quarter orbit tilt node synodic month', covers: ['Phases of the Moon', 'Lunar month', 'Solar and lunar eclipses', 'Tilt of the Moon’s orbit'] }),
 
   // ---------------- Engineering ----------------
   ready({ id: 'eng-machines', subject: E, category: 'Machines', title: 'Levers and Pulleys', icon: 'gear', module: 'machines.js', level: 9,
@@ -154,7 +160,9 @@ export const ITEMS = [
   ready({ id: 'eng-logic', subject: E, category: 'Electronics', title: 'Logic Gates and a Half Adder', icon: 'circuit', module: 'logic-gates.js', level: 10,
     summary: 'Switch the inputs of AND, OR, NOT, NAND, NOR and XOR gates, read the truth table and see a half adder add two bits.',
     keywords: 'logic gates and or not nand nor xor truth table binary half adder boolean digital electronics', covers: ['Logic gates', 'Truth tables', 'Binary addition'] }),
-  planned({ id: 'eng-incline', subject: E, category: 'Machines', title: 'Inclined Plane', icon: 'force', phase: 9, summary: 'Ramps and mechanical advantage.', keywords: 'inclined plane ramp wedge screw mechanical advantage' }),
+  ready({ id: 'eng-incline', subject: E, category: 'Machines', title: 'Inclined Plane', icon: 'force', module: 'incline.js', level: 9,
+    summary: 'Push a load up a ramp and see the effort, friction, mechanical advantage, work and efficiency change with the angle.',
+    keywords: 'inclined plane ramp slope friction effort mechanical advantage work efficiency wedge screw normal force component weight', covers: ['Components of weight', 'Friction on a slope', 'Mechanical advantage', 'Work and efficiency'] }),
 ];
 
 export const ROUTES_EXTRA = [
